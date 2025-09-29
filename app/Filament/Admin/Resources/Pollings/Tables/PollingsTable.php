@@ -1,0 +1,81 @@
+<?php
+
+namespace App\Filament\Admin\Resources\Pollings\Tables;
+
+use Filament\Actions\BulkActionGroup;
+use Filament\Actions\DeleteBulkAction;
+use Filament\Actions\EditAction;
+use Filament\Actions\ForceDeleteBulkAction;
+use Filament\Actions\RestoreBulkAction;
+use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Filters\TrashedFilter;
+use Filament\Tables\Table;
+
+class PollingsTable
+{
+    public static function configure(Table $table): Table
+    {
+        return $table
+            ->columns([
+                // TextColumn::make('id')
+                //     ->label('ID')
+                //     ->searchable(),
+                TextColumn::make('username')
+                    ->searchable(),
+                TextColumn::make('email')
+                    ->label('Email address')
+                    ->searchable(),
+                TextColumn::make('city')
+                    ->searchable(),
+                // TextColumn::make('login_type')
+                //     ->searchable(),
+                // TextColumn::make('avatar')
+                //     ->searchable(),
+                TextColumn::make('postcode')
+                    ->searchable(),
+                // TextColumn::make('municipality')
+                //     ->searchable(),
+                // TextColumn::make('formatted_address')
+                //     ->searchable(),
+                // TextColumn::make('state')
+                //     ->searchable(),
+                TextColumn::make('county')
+                    ->searchable(),
+                // TextColumn::make('hckey')
+                //     ->searchable(),
+                // TextColumn::make('country')
+                //     ->searchable(),
+                // TextColumn::make('lat')
+                //     ->numeric()
+                //     ->sortable(),
+                // TextColumn::make('lng')
+                //     ->numeric()
+                //     ->sortable(),
+                TextColumn::make('created_at')
+                    ->dateTime()
+                    ->sortable()
+                    ->toggleable(isToggledHiddenByDefault: false),
+                // TextColumn::make('updated_at')
+                //     ->dateTime()
+                //     ->sortable()
+                //     ->toggleable(isToggledHiddenByDefault: true),
+                // TextColumn::make('deleted_at')
+                //     ->dateTime()
+                //     ->sortable()
+                //     ->toggleable(isToggledHiddenByDefault: true),
+            ])
+            ->filters([
+                // TrashedFilter::make(),
+            ])
+            ->recordActions([
+                // EditAction::make(),
+            ])
+            ->toolbarActions([
+                // BulkActionGroup::make([
+                //     DeleteBulkAction::make(),
+                //     ForceDeleteBulkAction::make(),
+                //     RestoreBulkAction::make(),
+                // ]),
+            ]);
+    }
+}
